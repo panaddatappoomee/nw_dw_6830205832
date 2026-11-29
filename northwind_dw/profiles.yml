@@ -1,7 +1,0 @@
-northwind_dw:
-  target: dev
-  outputs:
-    dev:
-      type: duckdb
-      path: northwind_dw.duckdb
-      threads: 1
