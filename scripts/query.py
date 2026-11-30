@@ -1,4 +1,3 @@
-
 """
 รันคำสั่ง SQL กับคลังข้อมูล แล้วพิมพ์ผลเป็นตาราง
 
@@ -14,7 +13,7 @@ import duckdb
 sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parent.parent
-DB_PATH = ROOT / "northwind.duckdb"
+DB_PATH = ROOT / "northwind_dw.duckdb"
 
 
 def main() -> None:
@@ -42,4 +41,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-    

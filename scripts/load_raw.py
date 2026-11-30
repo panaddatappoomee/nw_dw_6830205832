@@ -6,7 +6,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "raw_data"
-DB_PATH = ROOT / "northwind.duckdb"
+DB_PATH = ROOT / "northwind_dw.duckdb"
 
 SOURCES = {
     "customer": "raw/customer.csv",

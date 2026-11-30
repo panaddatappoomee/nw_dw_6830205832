@@ -20,18 +20,18 @@ DB_PATH = ROOT / "northwind.duckdb"
 
 # ตารางใน schema raw → ไฟล์ต้นทาง (มาจาก 2 ระบบ)
 SOURCES = {
-    # แหล่ง A: ระบบขายปัจจุบัน
-    "customer": "raw/customer.csv",
-    "employees": "raw/employees.csv",
-    "order_details": "raw/order_details.csv",
-    "orders": "raw/orders.csv",
-    "products": "raw/products.csv",
-    "shippers": "raw/shippers.csv",
-    "suppliers": "raw/suppliers.csv",
+# แหล่ง A: ระบบขายปัจจุบัน
+"customer": "raw/customer.csv",
+"employees": "raw/employees.csv",
+"order_details": "raw/order_details.csv",
+"orders": "raw/orders.csv",
+"products": "raw/products.csv",
+"shippers": "raw/shippers.csv",
+"suppliers": "raw/suppliers.csv",
 
-    # แหล่ง B: ระบบขายเดิม (มีเฉพาะใบสั่งซื้อและรายการสินค้า)
-    "legacy_orders": "legacy/orders.csv",
-    "legacy_order_details": "legacy/order_details.csv",
+# แหล่ง B: ระบบขายเดิม (มีเฉพาะใบสั่งซื้อและรายการสินค้า)
+"legacy_orders": "legacy/orders.csv",
+"legacy_order_details": "legacy/order_details.csv",
 }
 
 
@@ -39,7 +39,7 @@ def main() -> None:
     con = duckdb.connect(str(DB_PATH))
     con.execute("CREATE SCHEMA IF NOT EXISTS raw")
 
-    print(f"โหลดข้อมูลเข้า {DB_PATH.name}")
+    (f"โหลดข้อมูลเข้า {DB_PATH.name}")
     for table, relative_path in SOURCES.items():
         csv_path = DATA_DIR / relative_path
         if not csv_path.exists():
@@ -49,11 +49,11 @@ def main() -> None:
         # Load: CREATE OR REPLACE TABLE เขียนทับตารางเดิมทั้งตาราง (full refresh)
         con.execute(
             f"""
-            CREATE OR REPLACE TABLE raw.{table} AS
-            SELECT *
-            FROM read_csv('{csv_path.as_posix()}', header = true)
+              CREATE OR REPLACE TABLE raw.{table} AS
+             SELECT *
+             FROM read_csv('{csv_path.as_posix()}', header = true)
             """
-        )
+            )
         n = con.execute(f"SELECT COUNT(*) FROM raw.{table}").fetchall()[0][0]
         print(f" raw.{table:<22} {n:>6,} แถว")
 
@@ -63,7 +63,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
+###
 
 import pandas as pd
 from pathlib import Path
@@ -73,15 +73,29 @@ folder = Path("raw_data/raw")
 for file in folder.glob("*.csv"):
     df = pd.read_csv(file)
     print(file.name, ":", len(df), "แถว")
+####
+import pandas as pd
 
-import duckdb
+orders = pd.read_csv("raw_data/raw/orders.csv")
+legacy = pd.read_csv("raw_data/legacy/orders.csv")
 
-con = duckdb.connect("northwind.duckdb")
+print("orders:")
+print(orders["order_date"].dtype)
 
-print("--- 1. จำนวนแถวในแต่ละตาราง ---")
-for t in ["customer", "employees", "order_details", "orders", "products", "shippers", "suppliers", "legacy_orders", "legacy_order_details"]:
-    cnt = con.execute(f"SELECT COUNT(*) FROM raw.{t}").fetchone()[0]
-    print(f"raw.{t:<22}: {cnt} แถว")
+print("legacy_orders:")
+print(legacy["order_date"].dtype)
+###
+import pandas as pd
+
+orders = pd.read_csv("raw_data/raw/orders.csv")
+legacy = pd.read_csv("raw_data/legacy/orders.csv")
+
+print("orders:", orders["order_date"].dtype)
+print("legacy_orders:", legacy["order_date"].dtype)
+###
+products = pd.read_csv("raw_data/raw/products.csv")
+
+print(products["supplier_ids"].value_counts(dropna=False))
 
 
 
