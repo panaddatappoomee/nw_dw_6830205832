@@ -3,5 +3,5 @@ northwind_dw:
   outputs:
     dev:
       type: duckdb
-      path: northwind_dw.duckdb
+      path: northwind.duckdb
       threads: 1
