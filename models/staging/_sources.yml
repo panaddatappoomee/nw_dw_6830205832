@@ -16,4 +16,4 @@ sources:
       - name: products
         description: สินค้า (45 แถว)
       - name: orders
-        description: ใบสั่งซื้อระบบปัจจุบัน (48 แถว)
+        description: คำสั่งซื้อ (48 แถว)
