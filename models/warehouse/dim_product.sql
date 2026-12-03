@@ -1,5 +1,5 @@
 select
-    row_number() over (order by p.product_id) as product_sk,
+    row_number() over (order by p.product_id) as product_key,
     p.product_id,
     p.product_code,
     p.product_name,
@@ -20,5 +20,3 @@ select
 from {{ ref('stg_products') }} p
 left join {{ ref('stg_suppliers') }} s
     on p.supplier_id = s.supplier_id
-
-
