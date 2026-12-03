@@ -35,4 +35,4 @@ select
     tax_rate,
     tax_status_id,
     status_id as order_status_id
-from {{ source('raw', 'order') }}
+from {{ source('raw', 'orders') }}

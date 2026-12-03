@@ -16,4 +16,10 @@ sources:
       - name: products
         description: สินค้า (45 แถว)
       - name: orders
-        description: คำสั่งซื้อ (48 แถว)
+        description: คำสั่งซื้อระบบปัจจุบัน (48 แถว)
+      - name: order_details
+        description: รายละเอียดคำสั่งซื้อระบบปัจจุบัน (58 แถว)
+      - name: legacy_orders
+        description: คำสั่งซื้อระบบเดิม
+      - name: legacy_order_details
+        description: รายละเอียดคำสั่งซื้อระบบเดิม
